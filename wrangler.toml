@@ -1,0 +1,28 @@
+name = "blog-guard"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+
+[[kv_namespaces]]
+binding = "ALLOWLIST"
+id = "your-kv-namespace-id"
+
+[vars]
+BLOG_DOMAIN = "yourdomain.com"
+
+[observability]
+enabled = false
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
+
+[observability.traces]
+enabled = false
+persist = true
+head_sampling_rate = 1
+
+# Route: yourdomain.com/* (configured in CF dashboard or via wrangler)
+# Exclude: yourdomain.com/robots.txt (let CF managed robots.txt pass through)
